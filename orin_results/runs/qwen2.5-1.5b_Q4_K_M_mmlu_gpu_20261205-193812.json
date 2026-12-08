@@ -1,0 +1,22 @@
+{
+  "args": {
+    "questions": "data/mmlu/test.jsonl",
+    "model": "qwen2.5-1.5b",
+    "quant": "Q4_K_M",
+    "family": "qwen2.5",
+    "device": "gpu",
+    "url": "http://127.0.0.1:8080",
+    "limit": null,
+    "out": null,
+    "energy": true,
+    "warmup_s": 5.0,
+    "idle_s": 10.0
+  },
+  "idle_w": [
+    6.507698432000093,
+    1.4691916799999756,
+    2.372030719999983
+  ],
+  "started_at": "2026-12-05T19:38:12",
+  "ended_at": "2026-12-05T19:40:28"
+}

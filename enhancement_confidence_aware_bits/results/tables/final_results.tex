@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Confidence-aware bit allocation on Qwen2.5-1.5B-Instruct, Jetson Orin Nano (b5050 runtime; every file made by the same quantizer from the F16 model). Accuracy per test set; ECE (raw / after temperature scaling) and NLL after scaling are unweighted means over ARC, CSQA and MMLU; latency and net energy are means per question. J = JSD allocation (published style); J1i = J1 + random imatrix; N2 = CABA-NLL (post hoc; at T1 CABA-NLL chose the same groups as J1); C+ = CABA-raw score with the positive-only rule (post hoc).}
+\label{tab:caba}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Config & MB & ARC & CSQA & MMLU & ECE raw & ECE$_T$ & NLL$_T$ & ms/q & J/q \\
+\midrule
+B1 & 752.9 & 0.564 & 0.564 & 0.420 & 0.275 & 0.039 & 1.160 & 178 & 1.093 \\
+B2 & 924.5 & 0.717 & 0.681 & 0.555 & 0.291 & 0.057 & 0.908 & 153 & 1.100 \\
+B3 & 752.9 & 0.599 & 0.579 & 0.454 & 0.255 & 0.036 & 1.095 & 168 & 1.106 \\
+B5 & 701.3 & 0.547 & 0.471 & 0.373 & 0.275 & 0.038 & 1.237 & 155 & 1.043 \\
+J1 & 919.2 & 0.730 & 0.678 & 0.536 & 0.271 & 0.047 & 0.899 & 149 & 1.069 \\
+J2 & 826.8 & 0.647 & 0.627 & 0.484 & 0.317 & 0.051 & 1.031 & 161 & 1.065 \\
+J1i & 919.2 & 0.730 & 0.708 & 0.548 & 0.284 & 0.065 & 0.891 & 149 & 1.051 \\
+N2 & 826.8 & 0.658 & 0.634 & 0.468 & 0.322 & 0.055 & 1.043 & 160 & 1.073 \\
+C+ & 789.8 & 0.599 & 0.594 & 0.414 & 0.270 & 0.051 & 1.117 & 162 & 1.091 \\
+\bottomrule
+\end{tabular}
+\end{table}

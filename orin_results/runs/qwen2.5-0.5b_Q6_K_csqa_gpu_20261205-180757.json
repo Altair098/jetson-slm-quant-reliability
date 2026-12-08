@@ -1,0 +1,22 @@
+{
+  "args": {
+    "questions": "data/csqa/test.jsonl",
+    "model": "qwen2.5-0.5b",
+    "quant": "Q6_K",
+    "family": "qwen2.5",
+    "device": "gpu",
+    "url": "http://127.0.0.1:8080",
+    "limit": null,
+    "out": null,
+    "energy": true,
+    "warmup_s": 5.0,
+    "idle_s": 10.0
+  },
+  "idle_w": [
+    6.480696384000058,
+    1.46898406400001,
+    2.3448960000000247
+  ],
+  "started_at": "2026-12-05T18:07:57",
+  "ended_at": "2026-12-05T18:09:21"
+}

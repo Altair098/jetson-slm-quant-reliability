@@ -1,0 +1,5 @@
+{"qid": "s1", "dataset": "sample", "split": "test", "question": "Which planet is the largest in our solar system?", "options": ["Mars", "Jupiter", "Venus", "Earth"], "gold": "B"}
+{"qid": "s2", "dataset": "sample", "split": "test", "question": "What gas do plants mainly take in for photosynthesis?", "options": ["Oxygen", "Nitrogen", "Carbon dioxide", "Helium"], "gold": "C"}
+{"qid": "s3", "dataset": "sample", "split": "test", "question": "Where would you most likely keep milk to stop it from going bad?", "options": ["Oven", "Refrigerator", "Bookshelf", "Garden", "Car trunk"], "gold": "B"}
+{"qid": "s4", "dataset": "sample", "split": "test", "question": "Is water made of hydrogen and oxygen?", "options": ["Yes", "No"], "gold": "A"}
+{"qid": "s5", "dataset": "sample", "split": "test", "question": "Which of these is a mammal?", "options": ["Shark", "Dolphin", "Trout", "Octopus"], "gold": "B"}

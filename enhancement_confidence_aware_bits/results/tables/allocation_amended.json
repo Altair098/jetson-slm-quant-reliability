@@ -1,0 +1,130 @@
+{
+ "rule": "add only groups with gain > 0, in decreasing gain order, while the file stays <= budget; stop when no positive-gain group is left",
+ "kendall_tau": {
+  "jsd_vs_caba": {
+   "tau": 0.2087912087912088,
+   "p": 0.3308114209974329
+  },
+  "jsd_vs_caba_ts": {
+   "tau": -0.05494505494505495,
+   "p": 0.8299103030594847
+  },
+  "caba_vs_caba_ts": {
+   "tau": -0.3626373626373627,
+   "p": 0.07945689917354104
+  },
+  "jsd_vs_caba_nll": {
+   "tau": 0.7802197802197802,
+   "p": 1.9192943300086156e-05
+  },
+  "caba_vs_caba_nll": {
+   "tau": 0.2967032967032967,
+   "p": 0.15716301603764402
+  }
+ },
+ "jsd": {
+  "T1": {
+   "groups": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11
+   ],
+   "predicted_bytes": 919155232,
+   "budget_bytes": 924455968,
+   "n_positive": 10
+  },
+  "T2": {
+   "groups": [
+    2,
+    5,
+    6,
+    8
+   ],
+   "predicted_bytes": 826780192,
+   "budget_bytes": 838668064.0,
+   "n_positive": 10
+  }
+ },
+ "caba": {
+  "T1": {
+   "groups": [
+    8,
+    11
+   ],
+   "predicted_bytes": 789830176,
+   "budget_bytes": 924455968,
+   "n_positive": 2
+  },
+  "T2": {
+   "groups": [
+    8,
+    11
+   ],
+   "predicted_bytes": 789830176,
+   "budget_bytes": 838668064.0,
+   "n_positive": 2
+  }
+ },
+ "caba_ts": {
+  "T1": {
+   "groups": [
+    0,
+    3,
+    4,
+    6,
+    8,
+    9,
+    10
+   ],
+   "predicted_bytes": 882205216,
+   "budget_bytes": 924455968,
+   "n_positive": 7
+  },
+  "T2": {
+   "groups": [
+    0,
+    4,
+    6,
+    9
+   ],
+   "predicted_bytes": 826780192,
+   "budget_bytes": 838668064.0,
+   "n_positive": 7
+  }
+ },
+ "caba_nll": {
+  "T1": {
+   "groups": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11
+   ],
+   "predicted_bytes": 919155232,
+   "budget_bytes": 924455968,
+   "n_positive": 11
+  },
+  "T2": {
+   "groups": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "predicted_bytes": 826780192,
+   "budget_bytes": 838668064.0,
+   "n_positive": 11
+  }
+ }
+}

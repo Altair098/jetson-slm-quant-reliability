@@ -1,0 +1,4 @@
+B1R: Q2_K imatrix=none groups=[] 752.880 MB sha256=f101bd57f64c (103 s)
+P01: Q2_K imatrix=none groups=[1] 771.355 MB sha256=7927aa6340b3 (95 s)
+P11: Q2_K imatrix=none groups=[11] 771.355 MB sha256=dc06a1d02fca (111 s)
+PALL: Q2_K imatrix=none groups=[0 1 2 3 4 5 6 7 8 9 10 11 12 13] 1011.530 MB sha256=661e89f0fdc1 (100 s)

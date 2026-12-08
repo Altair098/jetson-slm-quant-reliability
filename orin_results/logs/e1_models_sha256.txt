@@ -1,0 +1,6 @@
+e13bd1fc4110dd2cf10b514eaf9b69e31c5528604cf6569364106ed6a0b5a0c9  /home/hunain/tinyml/models/quant/qwen2.5-1.5b/qwen2.5-1.5b-instruct-Q2_K-imx-doubt.gguf
+b59c290a8f3201b5d250c81277d69587ecc1c8f236fd3b021bfe66c6246923e6  /home/hunain/tinyml/models/quant/qwen2.5-1.5b/qwen2.5-1.5b-instruct-Q2_K-imx-rand.gguf
+fe26d6a805f7b40782cb407899fe4f8aeadcdb264d586da5c0e37e1c95e05424  /home/hunain/tinyml/models/quant/qwen2.5-1.5b/qwen2.5-1.5b-instruct-Q3_K_M-imx-doubt.gguf
+7e449aa95a12e5eaa30dfea19510919450ef3bbcec4441378f510667e1cdca53  /home/hunain/tinyml/models/quant/qwen2.5-1.5b/qwen2.5-1.5b-instruct-Q3_K_M-imx-rand.gguf
+ebdc61c0f3071fb893f29955d868c46da7d89790c90f6e6543fd307214f344e4  /home/hunain/tinyml/models/quant/qwen2.5-1.5b/qwen2.5-1.5b-instruct-Q2_K-laptop.gguf
+3fe5cbd40bb9545d270b039fed792af117394acb76592ee707cc5c8ee3497a4e  /home/hunain/tinyml/models/quant/qwen2.5-1.5b/qwen2.5-1.5b-instruct-Q3_K_M-laptop.gguf

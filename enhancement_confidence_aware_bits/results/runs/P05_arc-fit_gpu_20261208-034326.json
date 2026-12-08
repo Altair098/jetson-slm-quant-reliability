@@ -1,0 +1,18 @@
+{
+  "args": {
+    "questions": "/home/orin/tinyml/repo/data/arc/fit.jsonl",
+    "model": "qwen2.5-1.5b",
+    "quant": "P05",
+    "family": "qwen2.5",
+    "device": "gpu",
+    "url": "http://127.0.0.1:8080",
+    "limit": null,
+    "out": "/home/orin/tinyml/enhancement_confidence_aware_bits/results/probes/P05_arc-fit_gpu.jsonl",
+    "energy": false,
+    "warmup_s": 5.0,
+    "idle_s": 10.0
+  },
+  "idle_w": null,
+  "started_at": "2026-12-08T03:43:26",
+  "ended_at": "2026-12-08T03:44:16"
+}

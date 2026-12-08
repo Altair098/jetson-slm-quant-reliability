@@ -1,0 +1,22 @@
+{
+  "args": {
+    "questions": "/home/orin/tinyml/repo/data/mmlu/test.jsonl",
+    "model": "qwen2.5-1.5b",
+    "quant": "J2",
+    "family": "qwen2.5",
+    "device": "gpu",
+    "url": "http://127.0.0.1:8080",
+    "limit": null,
+    "out": "/home/orin/tinyml/enhancement_confidence_aware_bits/results/probs/J2_mmlu_gpu.jsonl",
+    "energy": true,
+    "warmup_s": 5.0,
+    "idle_s": 10.0
+  },
+  "idle_w": [
+    4.718574848000063,
+    0.6360348800000006,
+    1.4661590399999833
+  ],
+  "started_at": "2026-12-08T06:07:37",
+  "ended_at": "2026-12-08T06:10:41"
+}

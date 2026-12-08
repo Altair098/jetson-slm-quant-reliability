@@ -1,0 +1,79 @@
+diff --git a/ggml/CMakeLists.txt b/ggml/CMakeLists.txt
+index d33f843..9928425 100644
+--- a/ggml/CMakeLists.txt
++++ b/ggml/CMakeLists.txt
+@@ -272,6 +272,8 @@ set(GGML_PUBLIC_HEADERS
+     include/gguf.h)
+ 
+ set_target_properties(ggml PROPERTIES PUBLIC_HEADER "${GGML_PUBLIC_HEADERS}")
++target_link_libraries(ggml PRIVATE stdc++fs)
++add_link_options(-Wl,--copy-dt-needed-entries)
+ #if (GGML_METAL)
+ #    set_target_properties(ggml PROPERTIES RESOURCE "${CMAKE_CURRENT_SOURCE_DIR}/src/ggml-metal.metal")
+ #endif()
+diff --git a/ggml/src/ggml-cuda/common.cuh b/ggml/src/ggml-cuda/common.cuh
+index 8284a00..264a4d6 100644
+--- a/ggml/src/ggml-cuda/common.cuh
++++ b/ggml/src/ggml-cuda/common.cuh
+@@ -452,7 +452,7 @@ static __device__ __forceinline__ int ggml_cuda_dp4a(const int a, const int b, i
+ }
+ 
+ // TODO: move to ggml-common.h
+-static constexpr __device__ int8_t kvalues_iq4nl[16] = {-127, -104, -83, -65, -49, -35, -22, -10, 1, 13, 25, 38, 53, 69, 89, 113};
++static __device__ int8_t kvalues_iq4nl[16] = {-127, -104, -83, -65, -49, -35, -22, -10, 1, 13, 25, 38, 53, 69, 89, 113};
+ 
+ typedef void (*dequantize_kernel_t)(const void * vx, const int64_t ib, const int iqs, dfloat2 & v);
+ 
+diff --git a/ggml/src/ggml-cuda/fattn-common.cuh b/ggml/src/ggml-cuda/fattn-common.cuh
+index 3fe2209..c832a2a 100644
+--- a/ggml/src/ggml-cuda/fattn-common.cuh
++++ b/ggml/src/ggml-cuda/fattn-common.cuh
+@@ -620,7 +620,7 @@ static __global__ void flash_attn_combine_results(
+     dst       +=                 D * gridDim.z*blockIdx.x;
+ 
+     const int tid = threadIdx.x;
+-    __builtin_assume(tid < D);
++    // __builtin_assume(tid < D);
+ 
+     extern __shared__ float2 meta[];
+     if (tid < 2*parallel_blocks) {
+diff --git a/ggml/src/ggml-cuda/fattn-vec-f16.cuh b/ggml/src/ggml-cuda/fattn-vec-f16.cuh
+index e17d2d0..60eaae8 100644
+--- a/ggml/src/ggml-cuda/fattn-vec-f16.cuh
++++ b/ggml/src/ggml-cuda/fattn-vec-f16.cuh
+@@ -70,7 +70,7 @@ static __global__ void flash_attn_vec_ext_f16(
+     static_assert(D % (2*WARP_SIZE) == 0, "D not divisible by 2*WARP_SIZE == 64.");
+     constexpr int nwarps = D / WARP_SIZE;
+     const int tid = WARP_SIZE*threadIdx.y + threadIdx.x;
+-    __builtin_assume(tid < D);
++    // __builtin_assume(tid < D);
+ 
+     __shared__ half KQ[ncols*D];
+     half2 * KQ2 = (half2 *) KQ;
+diff --git a/ggml/src/ggml-cuda/fattn-vec-f32.cuh b/ggml/src/ggml-cuda/fattn-vec-f32.cuh
+index 7048748..64b2f5e 100644
+--- a/ggml/src/ggml-cuda/fattn-vec-f32.cuh
++++ b/ggml/src/ggml-cuda/fattn-vec-f32.cuh
+@@ -68,7 +68,7 @@ static __global__ void flash_attn_vec_ext_f32(
+     static_assert(D % (2*WARP_SIZE) == 0, "D not divisible by 2*WARP_SIZE == 64.");
+     constexpr int nwarps = D / WARP_SIZE;
+     const int tid = WARP_SIZE*threadIdx.y + threadIdx.x;
+-    __builtin_assume(tid < D);
++    // __builtin_assume(tid < D);
+ 
+     __shared__ float KQ[ncols*D];
+ #pragma unroll
+diff --git a/ggml/src/ggml-cuda/vendors/cuda.h b/ggml/src/ggml-cuda/vendors/cuda.h
+index 1746b07..2e7048b 100644
+--- a/ggml/src/ggml-cuda/vendors/cuda.h
++++ b/ggml/src/ggml-cuda/vendors/cuda.h
+@@ -3,7 +3,8 @@
+ #include <cuda_runtime.h>
+ #include <cuda.h>
+ #include <cublas_v2.h>
+-#include <cuda_bf16.h>
++#include <cuda_fp16.h>
++typedef half nv_bfloat16;
+ #include <cuda_fp16.h>
+ 
+ #if CUDART_VERSION < 11020

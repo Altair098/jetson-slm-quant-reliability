@@ -1,0 +1,11 @@
+B1: qwen2.5-1.5b-B1.gguf already exists, skipping
+B1: qwen2.5-1.5b-B1.gguf already exists, skipping
+B2: qwen2.5-1.5b-B2.gguf already exists, skipping
+B3: qwen2.5-1.5b-B3.gguf already exists, skipping
+B5: qwen2.5-1.5b-B5.gguf already exists, skipping
+J1: Q2_K imatrix=none groups=[2 3 4 5 6 7 8 10 11] 919.155 MB sha256=ab91973af303 (116 s)
+J2: Q2_K imatrix=none groups=[2 5 6 8] 826.780 MB sha256=b9e8a7b8adea (108 s)
+unknown label TS1
+N2: Q2_K imatrix=none groups=[5 6 7 8] 826.780 MB sha256=8fabfd99c693 (108 s)
+Cpos: Q2_K imatrix=none groups=[8 11] 789.830 MB sha256=0aba55f97fb4 (94 s)
+J1i: Q2_K imatrix=rand groups=[2 3 4 5 6 7 8 10 11] 919.155 MB sha256=aebe4354c0b6 (148 s)

@@ -1,0 +1,22 @@
+{
+  "args": {
+    "questions": "/home/orin/tinyml/repo/data/csqa/test.jsonl",
+    "model": "qwen2.5-1.5b",
+    "quant": "B3",
+    "family": "qwen2.5",
+    "device": "gpu",
+    "url": "http://127.0.0.1:8080",
+    "limit": null,
+    "out": "/home/orin/tinyml/enhancement_confidence_aware_bits/results/probs/B3_csqa_gpu.jsonl",
+    "energy": true,
+    "warmup_s": 5.0,
+    "idle_s": 10.0
+  },
+  "idle_w": [
+    4.736726656000075,
+    0.6384910720000005,
+    1.4657919999999802
+  ],
+  "started_at": "2026-12-08T05:19:52",
+  "ended_at": "2026-12-08T05:23:06"
+}

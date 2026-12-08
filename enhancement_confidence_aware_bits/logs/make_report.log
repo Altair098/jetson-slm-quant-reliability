@@ -1,0 +1,69 @@
+B1    B1_arc_gpu.jsonl                1172 rows  OK
+B1    B1_csqa_gpu.jsonl               1221 rows  OK
+B1    B1_mmlu_gpu.jsonl                865 rows  OK
+B1    B1_arc-fit_gpu.jsonl             299 rows  OK
+B1    B1_csqa-fit_gpu.jsonl            500 rows  OK
+B2    B2_arc_gpu.jsonl                1172 rows  OK
+B2    B2_csqa_gpu.jsonl               1221 rows  OK
+B2    B2_mmlu_gpu.jsonl                865 rows  OK
+B2    B2_arc-fit_gpu.jsonl             299 rows  OK
+B2    B2_csqa-fit_gpu.jsonl            500 rows  OK
+B3    B3_arc_gpu.jsonl                1172 rows  OK
+B3    B3_csqa_gpu.jsonl               1221 rows  OK
+B3    B3_mmlu_gpu.jsonl                865 rows  OK
+B3    B3_arc-fit_gpu.jsonl             299 rows  OK
+B3    B3_csqa-fit_gpu.jsonl            500 rows  OK
+B5    B5_arc_gpu.jsonl                1172 rows  OK
+B5    B5_csqa_gpu.jsonl               1221 rows  OK
+B5    B5_mmlu_gpu.jsonl                865 rows  OK
+B5    B5_arc-fit_gpu.jsonl             299 rows  OK
+B5    B5_csqa-fit_gpu.jsonl            500 rows  OK
+J1    J1_arc_gpu.jsonl                1172 rows  OK
+J1    J1_csqa_gpu.jsonl               1221 rows  OK
+J1    J1_mmlu_gpu.jsonl                865 rows  OK
+J1    J1_arc-fit_gpu.jsonl             299 rows  OK
+J1    J1_csqa-fit_gpu.jsonl            500 rows  OK
+J2    J2_arc_gpu.jsonl                1172 rows  OK
+J2    J2_csqa_gpu.jsonl               1221 rows  OK
+J2    J2_mmlu_gpu.jsonl                865 rows  OK
+J2    J2_arc-fit_gpu.jsonl             299 rows  OK
+J2    J2_csqa-fit_gpu.jsonl            500 rows  OK
+J1i   J1i_arc_gpu.jsonl               1172 rows  OK
+J1i   J1i_csqa_gpu.jsonl              1221 rows  OK
+J1i   J1i_mmlu_gpu.jsonl               865 rows  OK
+J1i   J1i_arc-fit_gpu.jsonl            299 rows  OK
+J1i   J1i_csqa-fit_gpu.jsonl           500 rows  OK
+N2    N2_arc_gpu.jsonl                1172 rows  OK
+N2    N2_csqa_gpu.jsonl               1221 rows  OK
+N2    N2_mmlu_gpu.jsonl                865 rows  OK
+N2    N2_arc-fit_gpu.jsonl             299 rows  OK
+N2    N2_csqa-fit_gpu.jsonl            500 rows  OK
+Cpos  Cpos_arc_gpu.jsonl              1172 rows  OK
+Cpos  Cpos_csqa_gpu.jsonl             1221 rows  OK
+Cpos  Cpos_mmlu_gpu.jsonl              865 rows  OK
+Cpos  Cpos_arc-fit_gpu.jsonl           299 rows  OK
+Cpos  Cpos_csqa-fit_gpu.jsonl          500 rows  OK
+display  size_mb  acc_arc  acc_csqa  acc_mmlu  acc_mean  ece_raw_mean  ece_T_mean  nll_T_mean  ms_mean  net_j_mean
+     B1  752.880    0.564     0.564     0.420     0.516         0.275       0.039       1.160  178.139       1.093
+     B2  924.456    0.717     0.681     0.555     0.651         0.291       0.057       0.908  152.823       1.100
+     B3  752.880    0.599     0.579     0.454     0.544         0.255       0.036       1.095  168.129       1.106
+     B5  701.332    0.547     0.471     0.373     0.464         0.275       0.038       1.237  155.305       1.043
+     J1  919.155    0.730     0.678     0.536     0.648         0.271       0.047       0.899  148.691       1.069
+     J2  826.780    0.647     0.627     0.484     0.586         0.317       0.051       1.031  161.143       1.065
+    J1i  919.155    0.730     0.708     0.548     0.662         0.284       0.065       0.891  148.903       1.051
+     N2  826.780    0.658     0.634     0.468     0.587         0.322       0.055       1.043  160.325       1.073
+     C+  789.830    0.599     0.594     0.414     0.536         0.270       0.051       1.117  162.348       1.091
+  a  b  acc_diff  acc_diff_lo  acc_diff_hi  p_mcnemar  nllT_diff  nllT_diff_lo  nllT_diff_hi
+ J1 B2   -0.0015      -0.0144       0.0104     0.8596    -0.0129       -0.0330        0.0076
+J1i B2    0.0126      -0.0009       0.0267     0.0848    -0.0209       -0.0423       -0.0003
+J1i B3    0.1200       0.1028       0.1366     0.0000    -0.2107       -0.2342       -0.1882
+ N2 J2    0.0025      -0.0110       0.0163     0.7552     0.0113       -0.0059        0.0283
+ B2 B1    0.1347       0.1179       0.1522     0.0000    -0.2541       -0.2821       -0.2284
+ B3 B1    0.0273       0.0095       0.0457     0.0047    -0.0643       -0.0892       -0.0417
+ B5 B1   -0.0534      -0.0728      -0.0331     0.0000     0.0853        0.0598        0.1120
+ J1 B1    0.1332       0.1157       0.1504     0.0000    -0.2670       -0.2916       -0.2418
+ J2 B1    0.0703       0.0537       0.0872     0.0000    -0.1324       -0.1527       -0.1109
+J1i B1    0.1473       0.1308       0.1648     0.0000    -0.2750       -0.3017       -0.2483
+ N2 B1    0.0727       0.0580       0.0893     0.0000    -0.1211       -0.1400       -0.1018
+ C+ B1    0.0221       0.0098       0.0341     0.0005    -0.0442       -0.0547       -0.0329
+wrote results/tables/main_results.csv and main_results.tex

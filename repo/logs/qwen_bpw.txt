@@ -1,0 +1,16 @@
+qwen2.5-0.5b-instruct-fp16.gguf          1266.4 MB  16.08 bits/weight
+qwen2.5-0.5b-instruct-Q2_K.gguf           415.2 MB   5.27 bits/weight
+qwen2.5-0.5b-instruct-Q3_K_M.gguf         432.0 MB   5.48 bits/weight
+qwen2.5-0.5b-instruct-Q4_0.gguf           428.7 MB   5.44 bits/weight
+qwen2.5-0.5b-instruct-Q4_K_M.gguf         491.4 MB   6.24 bits/weight
+qwen2.5-0.5b-instruct-Q5_0.gguf           490.5 MB   6.23 bits/weight
+qwen2.5-0.5b-instruct-Q6_K.gguf           650.4 MB   8.26 bits/weight
+qwen2.5-0.5b-instruct-Q8_0.gguf           675.7 MB   8.58 bits/weight
+qwen2.5-1.5b-instruct-fp16.gguf          3560.4 MB  16.00 bits/weight
+qwen2.5-1.5b-instruct-Q2_K.gguf           752.9 MB   3.38 bits/weight
+qwen2.5-1.5b-instruct-Q3_K_M.gguf         924.5 MB   4.15 bits/weight
+qwen2.5-1.5b-instruct-Q4_0.gguf          1066.2 MB   4.79 bits/weight
+qwen2.5-1.5b-instruct-Q4_K_M.gguf        1117.3 MB   5.02 bits/weight
+qwen2.5-1.5b-instruct-Q5_0.gguf          1259.2 MB   5.66 bits/weight
+qwen2.5-1.5b-instruct-Q6_K.gguf          1464.2 MB   6.58 bits/weight
+qwen2.5-1.5b-instruct-Q8_0.gguf          1894.5 MB   8.51 bits/weight

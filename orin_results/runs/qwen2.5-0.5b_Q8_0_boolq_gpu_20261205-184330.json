@@ -1,0 +1,22 @@
+{
+  "args": {
+    "questions": "data/boolq/test.jsonl",
+    "model": "qwen2.5-0.5b",
+    "quant": "Q8_0",
+    "family": "qwen2.5",
+    "device": "gpu",
+    "url": "http://127.0.0.1:8080",
+    "limit": null,
+    "out": null,
+    "energy": true,
+    "warmup_s": 5.0,
+    "idle_s": 10.0
+  },
+  "idle_w": [
+    6.517301322677329,
+    1.472163676323654,
+    2.3563705414585736
+  ],
+  "started_at": "2026-12-05T18:43:30",
+  "ended_at": "2026-12-05T18:45:10"
+}

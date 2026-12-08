@@ -1,0 +1,22 @@
+{
+  "args": {
+    "questions": "data/arc/test.jsonl",
+    "model": "qwen2.5-1.5b",
+    "quant": "Q4_0",
+    "family": "qwen2.5",
+    "device": "gpu",
+    "url": "http://127.0.0.1:8080",
+    "limit": null,
+    "out": null,
+    "energy": true,
+    "warmup_s": 5.0,
+    "idle_s": 10.0
+  },
+  "idle_w": [
+    6.51801599999999,
+    1.4788339199999738,
+    2.3833728000000183
+  ],
+  "started_at": "2026-12-05T17:32:51",
+  "ended_at": "2026-12-05T17:35:06"
+}

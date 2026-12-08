@@ -1,0 +1,4 @@
+[06:11:05] no other GPU job running; continuing. Free disk: 15G
+[06:57:51] all configurations complete
+[06:58:23] make_report.py done: results/tables/main_results.csv/.tex, figures/, REPORT_auto.md
+[06:58:24] untouched check: verdict: UNTOUCHED. FINISHED.

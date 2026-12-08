@@ -1,0 +1,16 @@
+- 2026-12-08 03:14:11 STEP 4: scoring B1 on fit data. Free disk: 9.8G
+- 2026-12-08 03:22:04 probe P00 scored and its model file deleted ({"n":799,"acc":0.5556946182728411,"nll":1.9023934938677916,"ece":0.2913629219167983,"jsd":0.3182660476303151}). Free disk: 9.8G
+- 2026-12-08 03:26:55 probe P01 scored and its model file deleted ({"n":799,"acc":0.5256570713391739,"nll":1.9383662426740051,"ece":0.30545193822407757,"jsd":0.3312949951121522}). Free disk: 9.8G
+- 2026-12-08 03:31:47 probe P02 scored and its model file deleted ({"n":799,"acc":0.5857321652065082,"nll":1.7308095573611928,"ece":0.2482902673850907,"jsd":0.2939250052461876}). Free disk: 9.8G
+- 2026-12-08 03:36:37 probe P03 scored and its model file deleted ({"n":799,"acc":0.5732165206508135,"nll":1.7184866005978172,"ece":0.2654328590208678,"jsd":0.3040994447421721}). Free disk: 9.8G
+- 2026-12-08 03:41:26 probe P04 scored and its model file deleted ({"n":799,"acc":0.5607008760951189,"nll":1.867377516847056,"ece":0.29300904825056107,"jsd":0.30197556289503324}). Free disk: 9.8G
+- 2026-12-08 03:46:15 probe P05 scored and its model file deleted ({"n":799,"acc":0.5932415519399249,"nll":1.7173894653034922,"ece":0.2564921926838408,"jsd":0.3001414351123934}). Free disk: 9.8G
+- 2026-12-08 03:51:04 probe P06 scored and its model file deleted ({"n":799,"acc":0.5769712140175219,"nll":1.9724823562028104,"ece":0.30512223992609333,"jsd":0.29049058860831106}). Free disk: 9.8G
+- 2026-12-08 03:55:53 probe P07 scored and its model file deleted ({"n":799,"acc":0.5682102628285357,"nll":1.7529950515759969,"ece":0.28142767586737316,"jsd":0.30361524793289585}). Free disk: 9.8G
+- 2026-12-08 04:00:42 probe P08 scored and its model file deleted ({"n":799,"acc":0.590738423028786,"nll":1.6279513845896647,"ece":0.2508082557908159,"jsd":0.28385921252149116}). Free disk: 9.8G
+- 2026-12-08 04:05:28 probe P09 scored and its model file deleted ({"n":799,"acc":0.5531914893617021,"nll":1.8870881219681024,"ece":0.2891194760157294,"jsd":0.3390202642374655}). Free disk: 9.8G
+- 2026-12-08 04:10:17 probe P10 scored and its model file deleted ({"n":799,"acc":0.5782227784730913,"nll":1.860334572516119,"ece":0.28831986583981,"jsd":0.3070623351451726}). Free disk: 9.8G
+- 2026-12-08 04:15:03 probe P11 scored and its model file deleted ({"n":799,"acc":0.5807259073842302,"nll":1.510750437409995,"ece":0.22300449339984182,"jsd":0.3054466301264964}). Free disk: 9.8G
+- 2026-12-08 04:19:54 probe P12 scored and its model file deleted ({"n":799,"acc":0.5794743429286608,"nll":1.6832570612641018,"ece":0.24764547311435686,"jsd":0.3106214885596681}). Free disk: 9.8G
+- 2026-12-08 04:24:45 probe P13 scored and its model file deleted ({"n":799,"acc":0.5657071339173968,"nll":1.7517828121411287,"ece":0.2602510263859145,"jsd":0.32240428838226837}). Free disk: 9.8G
+- 2026-12-08 04:24:45 STEP 4: all probes scored.

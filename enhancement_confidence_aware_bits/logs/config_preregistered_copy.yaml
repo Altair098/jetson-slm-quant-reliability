@@ -1,0 +1,86 @@
+{
+  "_comment": [
+    "CABA configuration. JSON syntax (valid YAML 1.2), read with Python's json module",
+    "because PyYAML is not installed in the orin environment.",
+    "All paths are relative to ~/tinyml (the parent of this folder), except 'python',",
+    "which is expanded with ~. This is the ONLY place where paths are written down.",
+    "The 'preregistration' block was written and hashed (see LOG.md) BEFORE any probe ran.",
+    "Do not edit it after probes have started."
+  ],
+
+  "paths": {
+    "repo": "repo",
+    "data": "repo/data",
+    "existing_probs": "repo/results/probs",
+    "f16_model": "models/fp16/qwen2.5-1.5b-instruct-fp16.gguf",
+    "q8_model": "models/quant/qwen2.5-1.5b/qwen2.5-1.5b-instruct-Q8_0.gguf",
+    "imatrix_rand": "repo/calib/imatrix_qwen2.5-1.5b_rand.dat",
+    "infer_bin": "llama.cpp-orin/build/bin",
+    "new_llama": "enhancement_confidence_aware_bits/tools/llama.cpp-new",
+    "work": "enhancement_confidence_aware_bits",
+    "python": "~/miniforge3/envs/orin/bin/python"
+  },
+
+  "model": "qwen2.5-1.5b",
+  "family": "qwen2.5",
+  "n_blocks": 28,
+  "quantize_threads": 6,
+
+  "server": {
+    "_comment": "Same settings as repo/scripts/orin_queue.sh run_one(): -ngl 99 -c 2048, page-cache drop before each start, 10 s pause after each run. src.run uses 5 s warm-up and 10 s idle baseline by default.",
+    "port": 8080,
+    "args": ["-ngl", "99", "-c", "2048"],
+    "f16_extra": ["--no-mmap"],
+    "health_tries": 90,
+    "health_sleep_s": 2,
+    "pause_after_s": 10
+  },
+
+  "preregistration": {
+    "groups": "14 groups of 2 consecutive transformer blocks: [0,1], [2,3], ..., [26,27]",
+    "group_size": 2,
+    "probe_base": "B1",
+    "probe_type": "q4_k",
+    "probe_rule": "start from B1 (plain Q2_K, no imatrix) and set ALL quantized tensors of ONE group to q4_k; everything else unchanged",
+    "fit_sets": ["arc-fit", "csqa-fit"],
+    "fit_metrics": "accuracy, mean NLL of correct option, raw ECE (15 bins), mean JSD to F16 option distribution, size delta MB vs B1; all on raw (untempered) probabilities, pooled over the 799 fit questions",
+    "score_jsd": "gain_JSD = (JSD_B1 - JSD_probe) / delta_MB",
+    "score_caba": "gain_CABA = [ (NLL_B1 - NLL_probe)/NLL_B1 + (ECE_B1 - ECE_probe)/ECE_B1 ] / delta_MB",
+    "weights": "equal (1, 1)",
+    "budgets": {"T1": "size of B2 (Q3_K_M, no imatrix)", "T2": "midpoint of B1 and B2 sizes"},
+    "allocation": "greedy: from B1, add groups (upgraded to q4_k) in decreasing score order, skip any group that would exceed the budget, stop when no remaining group fits; final file size <= budget",
+    "size_unit": "MB = bytes / 1e6 of the whole GGUF file",
+    "test_use": "TEST splits are used only in the final evaluation (step 6), never for any choice"
+  },
+
+  "baselines": {
+    "B1": {"ftype": "Q2_K", "imatrix": false},
+    "B2": {"ftype": "Q3_K_M", "imatrix": false},
+    "B3": {"ftype": "Q2_K", "imatrix": true},
+    "B4": {"ftype": "Q3_K_M", "imatrix": true},
+    "B5": {"ftype": "IQ2_M", "imatrix": true},
+    "B6": {"ftype": "IQ3_XXS", "imatrix": true}
+  },
+
+  "allocated": {
+    "_comment": "score = which probe score orders the groups; budget = T1 or T2; all start from Q2_K",
+    "J1": {"score": "jsd", "budget": "T1", "imatrix": false},
+    "J2": {"score": "jsd", "budget": "T2", "imatrix": false},
+    "C1": {"score": "caba", "budget": "T1", "imatrix": false},
+    "C2": {"score": "caba", "budget": "T2", "imatrix": false},
+    "C1i": {"score": "caba", "budget": "T1", "imatrix": true},
+    "C2i": {"score": "caba", "budget": "T2", "imatrix": true},
+    "J1i": {"score": "jsd", "budget": "T1", "imatrix": true},
+    "J2i": {"score": "jsd", "budget": "T2", "imatrix": true}
+  },
+
+  "evaluation": {
+    "test_sets": ["arc", "csqa", "mmlu", "boolq"],
+    "fit_sets_for_temperature": ["arc-fit", "csqa-fit", "boolq-fit"],
+    "_comment": "MMLU has no fit split: temperature and conformal threshold use two-fold cross-fitting (src.common.folds), as in the paper. Fit-split runs are scored without --energy (they only feed temperature and conformal thresholds).",
+    "alpha": 0.1,
+    "bootstrap_n": 1000,
+    "bootstrap_seed": 0,
+    "ece_bins": 15
+  }
+}

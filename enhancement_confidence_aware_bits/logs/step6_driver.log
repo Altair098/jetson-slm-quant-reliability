@@ -1,0 +1,26 @@
+- 2026-12-08 04:45:55 STEP 6: B1 start (to do: csqa-fit arc csqa mmlu). Free disk: 12G
+- 2026-12-08 04:59:22 STEP 6: B1 done, all result files complete, model file deleted. Free disk: 12G
+- 2026-12-08 04:59:22 STEP 6: B2 start (to do: arc-fit csqa-fit arc csqa mmlu). Free disk: 12G
+- 2026-12-08 05:12:44 STEP 6: B2 done, all result files complete, model file deleted. Free disk: 13G
+- 2026-12-08 05:12:44 STEP 6: B3 start (to do: arc-fit csqa-fit arc csqa mmlu). Free disk: 13G
+- 2026-12-08 05:26:54 STEP 6: B3 done, all result files complete, model file deleted. Free disk: 14G
+- 2026-12-08 05:26:54 STEP 6: B5 start (to do: arc-fit csqa-fit arc csqa mmlu). Free disk: 14G
+- 2026-12-08 05:40:14 STEP 6: B5 done, all result files complete, model file deleted. Free disk: 15G
+- 2026-12-08 05:40:15 STEP 6: J1 start (to do: arc-fit csqa-fit arc csqa mmlu). Free disk: 15G
+- 2026-12-08 05:55:21 STEP 6: J1 done, all result files complete, model file deleted. Free disk: 15G
+- 2026-12-08 05:55:21 STEP 6: J2 start (to do: arc-fit csqa-fit arc csqa mmlu). Free disk: 15G
+- 2026-12-08 06:10:53 STEP 6: J2 done, all result files complete, model file deleted. Free disk: 15G
+- 2026-12-08 06:10:53 STEP 6: TS1 start (to do: arc-fit csqa-fit arc csqa mmlu). Free disk: 15G
+B1 complete
+B2 complete
+B3 complete
+B5 complete
+J1 complete
+J2 complete
+- 2026-12-08 06:11:09 STEP 6: N2 start (to do: arc-fit csqa-fit arc csqa mmlu). Free disk: 15G
+- 2026-12-08 06:26:38 STEP 6: N2 done, all result files complete, model file deleted. Free disk: 15G
+- 2026-12-08 06:26:38 STEP 6: Cpos start (to do: arc-fit csqa-fit arc csqa mmlu). Free disk: 15G
+- 2026-12-08 06:42:10 STEP 6: Cpos done, all result files complete, model file deleted. Free disk: 15G
+- 2026-12-08 06:42:11 STEP 6: J1i start (to do: arc-fit csqa-fit arc csqa mmlu). Free disk: 15G
+- 2026-12-08 06:57:51 STEP 6: J1i done, all result files complete, model file deleted. Free disk: 15G
+- 2026-12-08 06:57:51 STEP 6: queue finished

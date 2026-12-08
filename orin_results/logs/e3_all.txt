@@ -1,0 +1,27 @@
+qwen2.5-0.5b-Q8_0_qwen2.5-1.5b-Q4_K_M_arc  n=1172  protocol=fit  T=2.36  tau=0.471  max_drop=0.01
+
+      policy   acc  escalated  J_per_q  net_J_per_q  J_per_correct  ms_mean   ms_p95  saving_vs_large
+always-small 0.475      0.000    5.850        3.842         12.310  797.337 1209.827            0.708
+always-large 0.756      1.000   20.058       12.637         26.533 2938.958 4343.965            0.000
+     cascade 0.733      0.813   22.257       14.169         30.366 3205.180 5549.890           -0.110
+
+McNemar cascade vs always-large: p = 0.000
+saved results/tables/e3_qwen2.5-0.5b-Q8_0_qwen2.5-1.5b-Q4_K_M_arc.csv and the _curve.csv
+qwen2.5-0.5b-Q8_0_qwen2.5-1.5b-Q4_K_M_csqa  n=1221  protocol=fit  T=2.34  tau=0.562  max_drop=0.01
+
+      policy   acc  escalated  J_per_q  net_J_per_q  J_per_correct  ms_mean   ms_p95  saving_vs_large
+always-small 0.524      0.000    5.534        3.642         10.557  738.364  755.002            0.725
+always-large 0.700      1.000   20.152       13.180         28.778 2779.726 2833.956            0.000
+     cascade 0.691      0.801   21.678       14.202         31.361 2964.967 3584.627           -0.076
+
+McNemar cascade vs always-large: p = 0.052
+saved results/tables/e3_qwen2.5-0.5b-Q8_0_qwen2.5-1.5b-Q4_K_M_csqa.csv and the _curve.csv
+qwen2.5-0.5b-Q8_0_qwen2.5-1.5b-Q4_K_M_mmlu  n=865  protocol=xfit  T=2.90, 3.29  tau=0.447, 0.325  max_drop=0.01
+
+      policy   acc  escalated  J_per_q  net_J_per_q  J_per_correct  ms_mean   ms_p95  saving_vs_large
+always-small 0.409      0.000    7.732        5.095         18.893 1030.230 1847.087            0.709
+always-large 0.594      1.000   26.530       17.331         44.647 3689.226 6214.273            0.000
+     cascade 0.580      0.869   31.406       20.555         54.116 4324.344 8048.361           -0.184
+
+McNemar cascade vs always-large: p = 0.012
+saved results/tables/e3_qwen2.5-0.5b-Q8_0_qwen2.5-1.5b-Q4_K_M_mmlu.csv and the _curve.csv

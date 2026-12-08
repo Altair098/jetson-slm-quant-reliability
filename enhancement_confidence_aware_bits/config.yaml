@@ -1,0 +1,257 @@
+{
+  "_comment": [
+    "CABA configuration. JSON syntax (valid YAML 1.2), read with Python's json module",
+    "because PyYAML is not installed in the orin environment.",
+    "All paths are relative to ~/tinyml (the parent of this folder), except 'python',",
+    "which is expanded with ~. This is the ONLY place where paths are written down.",
+    "The 'preregistration' block was written and hashed (see LOG.md) BEFORE any probe ran.",
+    "Do not edit it after probes have started."
+  ],
+  "paths": {
+    "repo": "repo",
+    "data": "repo/data",
+    "existing_probs": "repo/results/probs",
+    "f16_model": "models/fp16/qwen2.5-1.5b-instruct-fp16.gguf",
+    "q8_model": "models/quant/qwen2.5-1.5b/qwen2.5-1.5b-instruct-Q8_0.gguf",
+    "imatrix_rand": "repo/calib/imatrix_qwen2.5-1.5b_rand.dat",
+    "infer_bin": "llama.cpp-orin/build/bin",
+    "new_llama": "enhancement_confidence_aware_bits/tools/llama.cpp-new",
+    "work": "enhancement_confidence_aware_bits",
+    "python": "~/miniforge3/envs/orin/bin/python"
+  },
+  "model": "qwen2.5-1.5b",
+  "family": "qwen2.5",
+  "n_blocks": 28,
+  "quantize_threads": 6,
+  "server": {
+    "_comment": "Same settings as repo/scripts/orin_queue.sh run_one(): -ngl 99 -c 2048, page-cache drop before each start, 10 s pause after each run. src.run uses 5 s warm-up and 10 s idle baseline by default.",
+    "port": 8080,
+    "args": [
+      "-ngl",
+      "99",
+      "-c",
+      "2048"
+    ],
+    "f16_extra": [
+      "--no-mmap"
+    ],
+    "health_tries": 90,
+    "health_sleep_s": 2,
+    "pause_after_s": 10
+  },
+  "preregistration": {
+    "groups": "14 groups of 2 consecutive transformer blocks: [0,1], [2,3], ..., [26,27]",
+    "group_size": 2,
+    "probe_base": "B1",
+    "probe_type": "q4_k",
+    "probe_rule": "start from B1 (plain Q2_K, no imatrix) and set ALL quantized tensors of ONE group to q4_k; everything else unchanged",
+    "fit_sets": [
+      "arc-fit",
+      "csqa-fit"
+    ],
+    "fit_metrics": "accuracy, mean NLL of correct option, raw ECE (15 bins), mean JSD to F16 option distribution, size delta MB vs B1; all on raw (untempered) probabilities, pooled over the 799 fit questions",
+    "score_jsd": "gain_JSD = (JSD_B1 - JSD_probe) / delta_MB",
+    "score_caba": "gain_CABA = [ (NLL_B1 - NLL_probe)/NLL_B1 + (ECE_B1 - ECE_probe)/ECE_B1 ] / delta_MB",
+    "weights": "equal (1, 1)",
+    "budgets": {
+      "T1": "size of B2 (Q3_K_M, no imatrix)",
+      "T2": "midpoint of B1 and B2 sizes"
+    },
+    "allocation": "greedy: from B1, add groups (upgraded to q4_k) in decreasing score order, skip any group that would exceed the budget, stop when no remaining group fits; final file size <= budget",
+    "size_unit": "MB = bytes / 1e6 of the whole GGUF file",
+    "test_use": "TEST splits are used only in the final evaluation (step 6), never for any choice"
+  },
+  "baselines": {
+    "B1": {
+      "ftype": "Q2_K",
+      "imatrix": false
+    },
+    "B2": {
+      "ftype": "Q3_K_M",
+      "imatrix": false
+    },
+    "B3": {
+      "ftype": "Q2_K",
+      "imatrix": true
+    },
+    "B4": {
+      "ftype": "Q3_K_M",
+      "imatrix": true
+    },
+    "B5": {
+      "ftype": "IQ2_M",
+      "imatrix": true
+    },
+    "B6": {
+      "ftype": "IQ3_XXS",
+      "imatrix": true
+    }
+  },
+  "allocated": {
+    "_comment": "score = which probe score orders the groups; budget = T1 or T2; all start from Q2_K",
+    "J1": {
+      "score": "jsd",
+      "budget": "T1",
+      "imatrix": false
+    },
+    "J2": {
+      "score": "jsd",
+      "budget": "T2",
+      "imatrix": false
+    },
+    "C1": {
+      "score": "caba",
+      "budget": "T1",
+      "imatrix": false
+    },
+    "C2": {
+      "score": "caba",
+      "budget": "T2",
+      "imatrix": false
+    },
+    "C1i": {
+      "score": "caba",
+      "budget": "T1",
+      "imatrix": true
+    },
+    "C2i": {
+      "score": "caba",
+      "budget": "T2",
+      "imatrix": true
+    },
+    "J1i": {
+      "score": "jsd",
+      "budget": "T1",
+      "imatrix": true
+    },
+    "J2i": {
+      "score": "jsd",
+      "budget": "T2",
+      "imatrix": true
+    },
+    "Cpos": {
+      "score": "caba",
+      "budget": "T1",
+      "imatrix": false,
+      "source": "amended",
+      "label_in_report": "C+ = CABA-raw (pre-registered score, amended positive-only rule)",
+      "_comment": "T1 and T2 give the same groups [8, 11] under the amended rule"
+    },
+    "N1": {
+      "score": "caba_nll",
+      "budget": "T1",
+      "imatrix": false,
+      "source": "amended",
+      "label_in_report": "N1 (CABA-NLL, post hoc)",
+      "same_file_as": "J1",
+      "_comment": "CABA-NLL picks exactly the same 9 groups as JSD at T1, so N1 is the same file as J1 (quantization is deterministic); J1's results are used for N1 instead of an identical re-run"
+    },
+    "N2": {
+      "score": "caba_nll",
+      "budget": "T2",
+      "imatrix": false,
+      "source": "amended",
+      "label_in_report": "N2 (CABA-NLL, post hoc)"
+    }
+  },
+  "amendments": [
+    {
+      "id": "A1",
+      "date": "2026-12-08",
+      "added_after": "probes (step 4) and allocation (step 5) had been computed on the fit split; no TEST data seen",
+      "requested_by": "user",
+      "name": "positive-gain-only allocation",
+      "rule": "same greedy order as the pre-registered rule, but add a group only if its gain is > 0 (the score improves vs B1); stop when no positive-gain group is left, even if the budget is not full",
+      "reason": "several probes made the model worse than B1 on the fit split (for CABA-raw only 2 of 14 groups have positive gain), so the pre-registered fill-the-budget rule spends bits on groups that hurt",
+      "status": "the pre-registered rule is kept unchanged and reported as 'CABA-raw (pre-registered)'; this amended variant is reported separately and labelled as post hoc",
+      "applies_to": [
+        "jsd",
+        "caba",
+        "caba_ts"
+      ],
+      "output": "results/tables/allocation_amended.json"
+    },
+    {
+      "id": "A2",
+      "date": "2026-12-08",
+      "added_after": "probes; requested by user as a diagnostic",
+      "name": "CABA-TS score",
+      "rule": "same CABA formula, but NLL and ECE measured after temperature scaling with 2-fold cross-fitting inside the fit data (src.common.folds on the pooled ARC-fit + CSQA-fit question ids)",
+      "status": "diagnostic only, post hoc; CABA-TS models are NOT built (user decision A5)"
+    },
+    {
+      "id": "A3",
+      "date": "2026-12-08",
+      "requested_by": "user",
+      "added_after": "probes, checks 1-5 and allocation on the fit split; no TEST data seen",
+      "name": "reduced final evaluation",
+      "change": "final evaluation of 9 configurations only (final_configs): B1, B2, B3, B5, J1, J2, TS1, TS2, Cpos. Dropped C1, C2, C1i, C2i, J1i, J2i, B4, B6. Test sets ARC, CSQA, MMLU only (BoolQ skipped). TS1/TS2 = CABA-TS score (A2) with the positive-only rule (A1). Cpos = pre-registered CABA-raw score with the positive-only rule (A1).",
+      "reason": "checks showed raw NLL/ECE mostly measure overconfidence (the F16 model has worse raw NLL than Q2_K on the fit data; temperature scaling removes most differences), so the pre-registered fill-the-budget CABA-raw files C1/C2 are not run; time is limited",
+      "status": "post hoc; reported as such in REPORT.md",
+      "superseded_by": "A5"
+    },
+    {
+      "id": "A4",
+      "date": "2026-12-08",
+      "requested_by": "user",
+      "added_after": "probes and checks 1-5 on the fit split; no TEST data seen",
+      "name": "CABA-NLL score",
+      "rule": "gain_CABA-NLL = (NLL_TS_B1 - NLL_TS_probe) / NLL_TS_B1 / delta_MB, where NLL_TS is the NLL of the correct option after temperature scaling with 2-fold cross-fitting inside the pooled ARC-fit + CSQA-fit data (src.common.folds); allocation with the positive-only rule (A1)",
+      "reason": "raw NLL/ECE mostly measured overconfidence: on the fit data the F16 model has worse raw NLL (1.922) than Q2_K (1.665), and temperature scaling removes most differences between probes. NLL after scaling is monotone in quality (F16 0.748 < Q4_K_M 0.776 < Q3_K_M 0.864 < Q2_K 1.141); ECE after scaling is not (Q2_K 0.038 < F16 0.070), so ECE is dropped",
+      "result_on_fit": "N1 groups [2,3,4,5,6,7,8,10,11] = identical to J1; N2 groups [5,6,7,8] vs J2 [2,5,6,8]; Kendall tau JSD vs CABA-NLL ranking 0.780 (p=1.9e-5)",
+      "status": "post hoc; reported as such in REPORT.md"
+    },
+    {
+      "id": "A5",
+      "date": "2026-12-08",
+      "requested_by": "user",
+      "name": "final reduced evaluation set",
+      "change": "9 configurations: B1, B2, B3, B5, J1, J2, N1 (= J1 file), N2, Cpos (C+ = pre-registered CABA-raw score with the positive-only rule, groups [8,11], 789.8 MB, reported as the pre-registered idea that failed). Not built or run: C1, C2, C1i, C2i, J1i, J2i, B4, B6, CABA-TS. Test sets ARC, CSQA, MMLU with energy; BoolQ skipped."
+    }
+  ],
+  "evaluation": {
+    "test_sets": [
+      "arc",
+      "csqa",
+      "mmlu"
+    ],
+    "fit_sets_for_temperature": [
+      "arc-fit",
+      "csqa-fit"
+    ],
+    "_comment": "MMLU has no fit split: temperature and conformal threshold use two-fold cross-fitting (src.common.folds), as in the paper. Fit-split runs are scored without --energy (they only feed temperature and conformal thresholds).",
+    "alpha": 0.1,
+    "bootstrap_n": 1000,
+    "bootstrap_seed": 0,
+    "ece_bins": 15,
+    "key_comparisons": [
+      [
+        "TS1",
+        "J1"
+      ],
+      [
+        "TS2",
+        "J2"
+      ],
+      [
+        "TS1",
+        "B2"
+      ],
+      [
+        "*",
+        "B1"
+      ]
+    ]
+  },
+  "final_configs": [
+    "B1",
+    "B2",
+    "B3",
+    "B5",
+    "J1",
+    "J2",
+    "N1",
+    "N2",
+    "Cpos"
+  ]
+}

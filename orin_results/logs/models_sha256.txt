@@ -1,0 +1,16 @@
+8e0ae26000627ed62de0e78e41860af70094558b9d2913385c842a6aa06cf3fc  ./fp16/qwen2.5-0.5b-instruct-fp16.gguf
+fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649  ./fp16/qwen2.5-1.5b-instruct-fp16.gguf
+0828f8c6dc554896341bd8d23306d46e06548f74b5ae0fe2e101fb161b3fe057  ./quant/qwen2.5-0.5b/qwen2.5-0.5b-instruct-Q2_K.gguf
+1c641933559fcb87bd7911b26c8bd154fe7c73193d3be575996fef551e61dcb7  ./quant/qwen2.5-0.5b/qwen2.5-0.5b-instruct-Q3_K_M.gguf
+86848746d3480a4bd6ada1ed19443539e7da013ce7750a77b39c439e5eadcf6d  ./quant/qwen2.5-0.5b/qwen2.5-0.5b-instruct-Q4_0.gguf
+36f8a6253171a3381dd8be6299bc84e23b377069fb2c0e9a842b02076a9c020d  ./quant/qwen2.5-0.5b/qwen2.5-0.5b-instruct-Q4_K_M.gguf
+5b896dad55e7d94990030f9c00c6f042aa0e039000c8230517e01ad749d6a9a1  ./quant/qwen2.5-0.5b/qwen2.5-0.5b-instruct-Q5_0.gguf
+ade0be528a8fe1a241b20831d1a032d74572f0da6bec85cd1bd3e705f610745f  ./quant/qwen2.5-0.5b/qwen2.5-0.5b-instruct-Q6_K.gguf
+51b344f6dbf12a9e0d7557453f1b115e72277727231b3198dc2f3e5331fb7616  ./quant/qwen2.5-0.5b/qwen2.5-0.5b-instruct-Q8_0.gguf
+f101bd57f64cff743c125d83a66efca5d51820217654246c2fbf394fa7c7ab5f  ./quant/qwen2.5-1.5b/qwen2.5-1.5b-instruct-Q2_K.gguf
+584cfc8ea99b70f61b3fb32a7c7f48737815310ce488d4bbc158efc7a27061e5  ./quant/qwen2.5-1.5b/qwen2.5-1.5b-instruct-Q3_K_M.gguf
+67dac36719d38167291c5ac78c7a5a3d74c5aad07808ef4dec9e41be849f503d  ./quant/qwen2.5-1.5b/qwen2.5-1.5b-instruct-Q4_0.gguf
+cf6c1eb637b15b3d27fedebb42adec704b4c4bd466bdc74dcd862b72005de7d2  ./quant/qwen2.5-1.5b/qwen2.5-1.5b-instruct-Q4_K_M.gguf
+4812751698b489efe937e0b83e10906debf1799ef01b34a4d02ea6734478bc12  ./quant/qwen2.5-1.5b/qwen2.5-1.5b-instruct-Q5_0.gguf
+13ac4912d009a1607f7c4aeb6307292b760847c79bba923eab49a662d45d8a4d  ./quant/qwen2.5-1.5b/qwen2.5-1.5b-instruct-Q6_K.gguf
+bcbdf6b481ca6cd7197c80516b621da3238dc51d703062e0667b71c6aa08676a  ./quant/qwen2.5-1.5b/qwen2.5-1.5b-instruct-Q8_0.gguf

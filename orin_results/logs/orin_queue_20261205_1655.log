@@ -1,0 +1,18 @@
+[16:55:53] start: # R36 (release), REVISION: 4.7, GCID: 42132812, BOARD: generic, EABI: aarch64, DATE: Thu Sep 18 22:54:44 UTC 2025
+[16:55:53] power mode: NV Power Mode: MAXN_SUPER
+[16:55:53] llama.cpp: 23106f9
+power sensor: jetson-orin ('VDD_IN', 'VDD_CPU_GPU_CV', 'VDD_SOC')
+[16:55:53] === qwen2.5-1.5b F16 arc test
+scripts/orin_queue.sh: line 38:  2103 Aborted                 (core dumped) "$BIN/llama-server" -m "$path" -ngl 99 -c 2048 --port "$PORT" > "logs/server_last.log" 2>&1
+[16:59:11] !!! server did not start for qwen2.5-1.5b F16
+[16:59:21] === qwen2.5-1.5b Q8_0 arc test
+scripts/orin_queue.sh: line 38:  2313 Aborted                 (core dumped) "$BIN/llama-server" -m "$path" -ngl 99 -c 2048 --port "$PORT" > "logs/server_last.log" 2>&1
+[17:02:32] !!! server did not start for qwen2.5-1.5b Q8_0
+[17:02:42] === qwen2.5-1.5b Q6_K arc test
+scripts/orin_queue.sh: line 38:  2514 Aborted                 (core dumped) "$BIN/llama-server" -m "$path" -ngl 99 -c 2048 --port "$PORT" > "logs/server_last.log" 2>&1
+[17:05:54] !!! server did not start for qwen2.5-1.5b Q6_K
+[17:06:04] === qwen2.5-1.5b Q5_0 arc test
+scripts/orin_queue.sh: line 38:  2718 Aborted                 (core dumped) "$BIN/llama-server" -m "$path" -ngl 99 -c 2048 --port "$PORT" > "logs/server_last.log" 2>&1
+[17:09:14] !!! server did not start for qwen2.5-1.5b Q5_0
+[17:09:24] === qwen2.5-1.5b Q4_K_M arc test
+scripts/orin_queue.sh: line 38:  2925 Aborted                 (core dumped) "$BIN/llama-server" -m "$path" -ngl 99 -c 2048 --port "$PORT" > "logs/server_last.log" 2>&1
